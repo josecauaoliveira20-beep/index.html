@@ -3,95 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal INSS 2026 - Estilo Kultivi</title>
+    <title>INSS Master 2026 | Plataforma Completa</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root { --primary-blue: #002D5B; --accent-orange: #FF8C00; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f9; }
-        .sidebar { background-color: var(--primary-blue); }
-        .card-materia:hover { transform: translateY(-5px); transition: all 0.3s; }
+        :root { --primary: #002D5B; --accent: #FF8C00; }
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .active-tab { border-bottom: 4px solid var(--accent); color: var(--accent) !important; }
     </style>
 </head>
-<body class="flex min-h-screen">
+<body class="bg-gray-100 min-h-screen">
 
-    <aside class="sidebar w-64 text-white hidden md:flex flex-col">
-        <div class="p-6 text-2xl font-bold border-b border-blue-800">
-            <span class="text-orange-400">INSS</span>2026
+    <header class="bg-[#002D5B] text-white p-6 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter"><span class="text-orange-400">INSS</span>MASTER_2026</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <button onclick="switchTab('materias')" class="hover:text-orange-300">MATÉRIAS</button>
+                <button onclick="switchTab('videos')" class="hover:text-orange-300">VIDEOAULAS</button>
+                <button onclick="switchTab('quiz')" class="hover:text-orange-300">QUIZ TREINO</button>
+            </nav>
         </div>
-        <nav class="flex-1 p-4">
-            <ul class="space-y-4">
-                <li><a href="#" class="block p-2 hover:bg-blue-700 rounded transition"><i class="fas fa-home mr-2"></i> Início</a></li>
-                <li><a href="#" onclick="renderizarMaterias('Direito Previdenciário')" class="block p-2 hover:bg-blue-700 rounded transition"><i class="fas fa-gavel mr-2"></i> Previdenciário</a></li>
-                <li><a href="#" onclick="renderizarMaterias('Português')" class="block p-2 hover:bg-blue-700 rounded transition"><i class="fas fa-book mr-2"></i> Português</a></li>
-                <li><a href="https://www.planalto.gov.br" target="_blank" class="block p-2 text-orange-300 font-bold"><i class="fas fa-external-link-alt mr-2"></i> Leis Oficiais</a></li>
-            </ul>
-        </nav>
-    </aside>
+    </header>
 
-    <main class="flex-1 p-8">
-        <header class="flex justify-between items-center mb-8 bg-white p-6 rounded-lg shadow-sm">
-            <h1 id="titulo-pagina" class="text-2xl font-bold text-gray-800">Painel do Aluno</h1>
-            <div id="status-banco" class="flex items-center text-green-600 text-sm">
-                <span class="relative flex h-3 w-3 mr-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                </span>
-                Banco de Dados Sincronizado
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="materias" class="tab-content active">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-orange-500">
+                    <h2 class="text-xl font-bold mb-4 text-[#002D5B]">⚖️ Direito Previdenciário (Específica)</h2>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li>✅ <b>Seguridade Social:</b> Saúde, Assistência e Previdência.</li>
+                        <li>✅ <b>Segurados:</b> Obrigatórios e Facultativos (Regras 2026).</li>
+                        <li>✅ <b>Benefícios:</b> Aposentadorias, Pensões e Auxílios (Pós-Reforma).</li>
+                        <li>✅ <b>Custeio:</b> Alíquotas e Salário de Contribuição.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-blue-900">
+                    <h2 class="text-xl font-bold mb-4 text-[#002D5B]">📚 Conhecimentos Básicos</h2>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li>📖 <b>Português:</b> Interpretação, Sintaxe e Redação Oficial.</li>
+                        <li>⚖️ <b>Dir. Administrativo:</b> Lei 8.112/90 e Atos Administrativos.</li>
+                        <li>🧠 <b>Raciocínio Lógico:</b> Proposições e Tabela Verdade.</li>
+                        <li>💻 <b>Informática:</b> Segurança de Redes e Pacote Office.</li>
+                    </ul>
+                </div>
             </div>
-        </header>
+        </section>
 
-        <div id="conteudo-dinamico" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section id="videos" class="tab-content">
+            <h2 class="text-2xl font-bold mb-6 text-[#002D5B]">🎬 Centro de Treinamento em Vídeo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+                    <iframe class="w-full h-48" src="https://www.youtube.com/embed/NHOGvECJ76s" frameborder="0" allowfullscreen></iframe>
+                    <div class="p-4">
+                        <p class="font-bold">Direito Previdenciário - Questões 2026</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+                    <iframe class="w-full h-48" src="https://www.youtube.com/embed/tbtChP5ptAE" frameborder="0" allowfullscreen></iframe>
+                    <div class="p-4">
+                        <p class="font-bold">Português do Zero - Completo</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+                    <iframe class="w-full h-48" src="https://www.youtube.com/embed/MnW5T_Kt51g" frameborder="0" allowfullscreen></iframe>
+                    <div class="p-4">
+                        <p class="font-bold">Direito Administrativo - Lei 8.112</p>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <section id="quiz" class="tab-content">
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-2xl">
+                <h2 class="text-2xl font-bold mb-6 text-center text-[#002D5B]">📝 Simulado Rápido (Previdenciário)</h2>
+                <div id="quiz-container">
+                    <p class="text-lg font-medium mb-4">Pergunta: João é estudante de 17 anos e não trabalha. Para garantir proteção previdenciária, ele pode se filiar como:</p>
+                    <div class="space-y-3">
+                        <button onclick="checkAnswer(true)" class="w-full text-left p-4 border rounded hover:bg-orange-50 transition">A) Segurado Facultativo</button>
+                        <button onclick="checkAnswer(false)" class="w-full text-left p-4 border rounded hover:bg-orange-50 transition">B) Segurado Obrigatório</button>
+                    </div>
+                    <div id="feedback" class="mt-6 hidden p-4 rounded-lg font-bold text-center"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <script>
-        // SIMULAÇÃO DE BANCO DE DADOS (JSON)
-        // Se você alterar aqui, o site atualiza na hora!
-        const bancoDeDados = [
-            {
-                materia: "Direito Previdenciário",
-                topico: "Seguridade Social (Art. 194)",
-                status: "Atualizado 2026",
-                link: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art194",
-                cor: "border-blue-600"
-            },
-            {
-                materia: "Direito Previdenciário",
-                topico: "Segurados Obrigatórios",
-                status: "Crítico para Prova",
-                link: "https://www.planalto.gov.br/ccivil_03/leis/l8213compilado.htm",
-                cor: "border-orange-500"
-            },
-            {
-                materia: "Português",
-                topico: "Interpretação de Textos",
-                status: "Banca Cebraspe",
-                link: "#",
-                cor: "border-green-500"
-            }
-        ];
-
-        function renderizarMaterias(filtro = "") {
-            const container = document.getElementById('conteudo-dinamico');
-            container.innerHTML = "";
-            
-            const dadosFiltrados = filtro ? bancoDeDados.filter(item => item.materia === filtro) : bancoDeDados;
-
-            dadosFiltrados.forEach(item => {
-                container.innerHTML += `
-                    <div class="card-materia bg-white border-l-4 ${item.cor} p-6 rounded-lg shadow-md hover:shadow-xl transition">
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">${item.materia}</span>
-                        <h3 class="text-xl font-bold text-gray-800 mt-2">${item.topico}</h3>
-                        <p class="text-sm text-green-600 font-medium mt-1"><i class="fas fa-check-circle mr-1"></i> ${item.status}</p>
-                        <a href="${item.link}" target="_blank" class="mt-4 inline-block bg-blue-900 text-white px-4 py-2 rounded text-sm hover:bg-orange-500 transition">Estudar Agora</a>
-                    </div>
-                `;
-            });
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
         }
 
-        // Inicializar o site
-        renderizarMaterias();
+        function checkAnswer(isCorrect) {
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-red-700', 'text-green-700');
+            
+            if(isCorrect) {
+                feedback.innerHTML = "🏆 CORRETO! Estudantes sem renda própria são Segurados Facultativos.";
+                feedback.classList.add('bg-green-100', 'text-green-700');
+            } else {
+                feedback.innerHTML = "❌ ERRADO! Se ele não exerce atividade remunerada, não pode ser obrigatório.";
+                feedback.classList.add('bg-red-100', 'text-red-700');
+            }
+        }
     </script>
 </body>
 </html>
